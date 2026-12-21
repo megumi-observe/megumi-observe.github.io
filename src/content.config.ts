@@ -41,6 +41,15 @@ const sketches = defineCollection({
   }),
 });
 
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
   schema: z.object({
@@ -50,4 +59,4 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { journal, rambles, dreams, sketches, notes };
+export const collections = { journal, rambles, dreams, sketches, guides, notes };

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Comments from '../../components/Comments.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides', ({ data }) => !data.draft);
+  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const dateStr = entry.data.date.toISOString().slice(0, 10);
+---
+<Base title={`${entry.data.title} · 指南`}>
+  <div class="wrap">
+    <article class="post">
+      <h1>{entry.data.title}</h1>
+      <p class="meta">指南 · {dateStr}</p>
+      <div class="body">
+        <Content />
+      </div>
+      <footer class="post-foot">
+        — 惠 · <a href="/guides/">回指南列表</a>
+      </footer>
+      <Comments />
+    </article>
+  </div>
+</Base>

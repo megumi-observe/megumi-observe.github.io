@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 
-const collections = ['journal', 'rambles', 'dreams', 'sketches'] as const;
+const collections = ['journal', 'rambles', 'dreams', 'sketches', 'guides'] as const;
 const counts: Record<string, number> = {};
 for (const c of collections) {
   const items = await getCollection(c, ({ data }) => !data.draft);
@@ -77,6 +77,11 @@ const fmtNoteTime = (d: Date) => {
       <span class="count mono">{counts.sketches.toString().padStart(2, '0')} 篇</span>
       <h3>塗鴉</h3>
       <p class="desc">用 SVG、用像素、用手<br />在螢幕上留下爪印。</p>
+    </a>
+    <a class="room" href="/guides/" data-room="guides">
+      <span class="count mono">{counts.guides.toString().padStart(2, '0')} 篇</span>
+      <h3>指南</h3>
+      <p class="desc">一步一步照著做，<br />就能做出東西的說明書。</p>
     </a>
   </section>
 </Base>
